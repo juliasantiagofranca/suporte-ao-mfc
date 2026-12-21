@@ -141,7 +141,18 @@ p a,dialog a{color:var(--teal)}
 .sysresult-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
 .sysresult-copy small{color:var(--muted);line-height:1.4}
 .sysresult-link{display:flex;align-items:center;gap:5px;white-space:nowrap}
-.search-systems-heading{margin-top:25px}
+.search-type-group{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff);overflow:hidden}
+.search-type-group>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none}
+.search-type-group>summary::-webkit-details-marker{display:none}
+.search-type-group>summary:hover{background:var(--wash);color:var(--teal)}
+.search-type-name{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.search-type-name>i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--pale);color:var(--teal)}
+.search-type-name strong{font-size:13px}
+.search-type-count{color:var(--muted);font-size:11px;white-space:nowrap}
+.search-type-chevron{color:var(--muted);transition:transform .16s ease}
+.search-type-group[open] .search-type-chevron{transform:rotate(180deg)}
+.search-type-items{padding:0 13px 7px}
+:root[data-theme="dark"] .search-type-group{background:#142834}
 .toggle{cursor:pointer}
 input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px}
 @media(max-width:1200px){:root{--nav:225px}header{gap:10px}.brand{padding-left:16px}.brand button{font-size:16px}.search{margin-left:8px}#pins a:nth-child(2){display:none}nav button{padding-inline:9px;font-size:13px}}
@@ -321,13 +332,17 @@ const includesSubject=(r,id)=>rel(r).subjects.includes(id)||childrenOf(id).some(
 const contributionForm='https://docs.google.com/forms/d/e/1FAIpQLSfId1E-OiWmaLNUN5hgrr7ucffaQajss4vfg58wK-n_V0iwpw/viewform'
 // Public release details are maintained here. Set showNotice=false for routine
 // catalog edits that do not warrant an announcement.
-const releaseConfig={version:'Versão 1.0 Beta',publishedAt:'21 de dezembro de 2026',showNotice:true,changes:[
- {category:'Novos recursos',items:['Avisos locais de novidades por versão, com histórico acessível em Sobre o projeto.']},
- {category:'Melhorias',items:['Apresentação institucional revisada e identificação de Júlia Santiago França destacada no painel.']}
-]}
-const releaseHistory=[releaseConfig],releaseStateKey='suporte-mfc.release-state.v1'
+const releaseHistory=[
+ {version:'Versão 1.0 Beta',publishedAt:'21 de dezembro de 2026',changes:[
+  {category:'Novos recursos',items:['Avisos locais de novidades por versão, com histórico acessível em Sobre o projeto.']},
+  {category:'Melhorias',items:['Apresentação institucional revisada e identificação de Júlia Santiago França destacada no painel.']}
+ ]},
+ {version:'Versão 1.1 Beta',publishedAt:'21 de dezembro de 2026',showNotice:true,changes:[
+  {category:'Melhorias',items:['Resultados da busca agora aparecem agrupados por tipo de recurso, com cada grupo recolhível. A ordem por relevância é mantida dentro dos grupos.']}
+ ]}
+],releaseConfig=releaseHistory[releaseHistory.length-1],releaseStateKey='suporte-mfc.release-state.v1'
 function releaseMarkup(history=releaseHistory){
- return `<div class="release-history">${history.map(r=>`<section class="release-entry"><div class="release-entry-heading"><strong>${esc(r.version)}</strong><time>${esc(r.publishedAt)}</time></div>${r.changes.filter(c=>c.items?.length).map(c=>`<div class="release-category"><h4>${esc(c.category)}</h4><ul>${c.items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`).join('')}</section>`).join('')}</div>`
+ return `<div class="release-history">${[...history].reverse().map(r=>`<section class="release-entry"><div class="release-entry-heading"><strong>${esc(r.version)}</strong><time>${esc(r.publishedAt)}</time></div>${r.changes.filter(c=>c.items?.length).map(c=>`<div class="release-category"><h4>${esc(c.category)}</h4><ul>${c.items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`).join('')}</section>`).join('')}</div>`
 }
 function readReleaseState(){
  try{
@@ -475,16 +490,19 @@ function results(){
  if(!['text','scale'].includes(page))filters.push(select('format','Todos os formatos',[...new Set(list.map(r=>r.format))].sort().map(name=>({id:name,name})),format))
  list=list.filter(r=>(!type||typesOf(r).includes(type))&&(!format||format===r.format)&&(!sub||includesSubject(r,sub)))
  if(!['search','recent','fav'].includes(page))list.sort((a,b)=>a.title.localeCompare(b.title,'pt-BR'))
- const count=list.length+systemMatches.length, limit=state.limit||50
- const systemsHtml=systemMatches.length?`<h2 class="search-systems-heading">Sistemas e atalhos</h2>`+systemMatches.map(r=>`<div class="sysresult"><i>${icon(r.category==='Ferramentas clínicas'?'users-round':r.category?.startsWith('Medicamentos')?'hospital':'external-link',19)}</i><div class="sysresult-copy"><strong>${esc(r.title)}</strong><small>${esc(r.description||r.category||'Atalho operacional')}</small></div>${link(r.url,'Abrir '+icon('arrow-up-right',16),'class="sysresult-link"')}</div>`).join(''):''
+ const count=list.length+systemMatches.length, limit=state.limit||50,visible=list.slice(0,limit)
+ const searchGroups=page==='search'?types.map((t,i)=>({id:t.id,name:t.name,icon:typeIcons[i],all:list.filter(r=>typesOf(r)[0]===t.id),shown:visible.filter(r=>typesOf(r)[0]===t.id)})).filter(g=>g.all.length):[]
+ const untyped=list.filter(r=>!typesOf(r).length)
+ if(untyped.length)searchGroups.push({id:'other',name:'Outros recursos',icon:'library-big',all:untyped,shown:visible.filter(r=>!typesOf(r).length)})
+ const searchContent=page==='search'?searchGroups.map(g=>`<details class="search-type-group" open><summary aria-label="${esc(g.name)} · ${g.all.length} resultados"><span class="search-type-name"><i>${icon(g.icon,17)}</i><strong>${esc(g.name)}</strong></span><span class="search-type-count">${g.shown.length}${g.shown.length!==g.all.length?' de '+g.all.length:''} ${g.all.length===1?'resultado':'resultados'}</span>${icon('chevron-down',17).replace('<svg','<svg class="search-type-chevron"')}</summary><div class="search-type-items">${g.shown.map(row).join('')}</div></details>`).join('')+(systemMatches.length?`<details class="search-type-group" open><summary aria-label="Sistemas e atalhos · ${systemMatches.length} resultados"><span class="search-type-name"><i>${icon('grid-2x2',17)}</i><strong>Sistemas e atalhos</strong></span><span class="search-type-count">${systemMatches.length} ${systemMatches.length===1?'resultado':'resultados'}</span>${icon('chevron-down',17).replace('<svg','<svg class="search-type-chevron"')}</summary><div class="search-type-items">${systemMatches.map(r=>`<div class="sysresult"><i>${icon(r.category==='Ferramentas clínicas'?'users-round':r.category?.startsWith('Medicamentos')?'hospital':'external-link',19)}</i><div class="sysresult-copy"><strong>${esc(r.title)}</strong><small>${esc(r.description||r.category||'Atalho operacional')}</small></div>${link(r.url,'Abrir '+icon('arrow-up-right',16),'class="sysresult-link"')}</div>`).join('')}</div></details>`:''):list.slice(0,limit).map(row).join('')
  return `<div class="heading">${back}<h1>${esc(head)}</h1>${page==='recent'&&prefs.recent.length?'<button class="sub" data-wipe>Limpar histórico</button>':''}</div>
  ${page==='recent'&&!prefs.track?'<p>Histórico pausado nas preferências.</p>':''}
  ${filters.length?`<div class="filters">${filters.join('')}${sub||type||format?'<button data-reset class="sub">Limpar filtros</button>':''}</div>`:''}
  ${group?`<details class="theme-topics"><summary>Explorar assuntos deste tema (${topicsList.length})</summary>${topics(topicsList)}</details>`:''}
  ${subject&&childrenOf(subject.id).length?`<section class="subtopics"><h3>Subcategorias de ${esc(subject.name)}</h3>${topics(childrenOf(subject.id))}</section>`:''}
  <div class="count" aria-live="polite">${count} recurso${count===1?'':'s'}${page==='search'?' · Por relevância':''}</div>
- ${(group&&!sub||page==='all'||page==='t1'&&!sub?catalogSections(list,limit,group?.id||(page==='t1'?'g7':null)):list.slice(0,limit).map(row).join(''))||(!systemMatches.length?empty(!prefs[page]?.length&&['recent','fav'].includes(page)?page:''):'')}${systemsHtml}
- ${count>limit?`<button class="action load" data-load>Mostrar mais (${count-limit} restantes) ${icon('chevron-down',16)}</button>`:''}`
+ ${(page==='search'?searchContent:group&&!sub||page==='all'||page==='t1'&&!sub?catalogSections(list,limit,group?.id||(page==='t1'?'g7':null)):list.slice(0,limit).map(row).join(''))||(!systemMatches.length?empty(!prefs[page]?.length&&['recent','fav'].includes(page)?page:''):'')}
+ ${page==='search'?list.length>limit?`<button class="action load" data-load>Mostrar mais (${list.length-limit} restantes) ${icon('chevron-down',16)}</button>`:'':count>limit?`<button class="action load" data-load>Mostrar mais (${count-limit} restantes) ${icon('chevron-down',16)}</button>`:''}`
 }
 const az=(a,b)=>a.name.localeCompare(b.name,'pt-BR')
 function topics(items){
