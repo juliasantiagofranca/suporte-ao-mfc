@@ -80,6 +80,15 @@ main{overflow:auto;flex:1;min-width:0;container-type:inline-size;outline:none!im
 .row.current{box-shadow:inset 3px 0 var(--teal)}
 .details{gap:14px;font-size:14.5px;font-weight:605;letter-spacing:-.013em;line-height:1.35;justify-content:start;overflow-wrap:anywhere;flex:1;min-width:0}
 .details:hover{background:none}
+.resource-copy{display:block;min-width:0}
+.resource-title{display:block;color:var(--ink);font-size:14px;font-weight:660;letter-spacing:-.018em}
+.resource-title.type-t1{color:#7d681e}
+.resource-title.type-t2{color:#386d68}
+.resource-title.type-t3{color:#945663}
+.resource-title.type-t4{color:#5d6f82}
+.resource-title.type-t5{color:#795b47}
+.subtype-mark{display:grid;place-items:center;width:24px;height:32px;flex:none;color:var(--muted);opacity:.85}
+.row:hover .subtype-mark{color:var(--teal);opacity:1}
 .details small{margin-top:4px}
 small b{font-weight:600;margin:0 3px}
 .symbol{border-radius:11px;display:grid;place-items:center;width:38px;height:38px;background:var(--soft)}
@@ -147,12 +156,24 @@ p a,dialog a{color:var(--teal)}
 .search-type-group>summary:hover{background:var(--wash);color:var(--teal)}
 .search-type-name{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
 .search-type-name>i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--pale);color:var(--teal)}
+.search-type-name>.search-favorite-icon{color:#9b7719;background:#fbf3d8}
 .search-type-name strong{font-size:13px}
 .search-type-count{color:var(--muted);font-size:11px;white-space:nowrap}
 .search-type-chevron{color:var(--muted);transition:transform .16s ease}
 .search-type-group[open] .search-type-chevron{transform:rotate(180deg)}
 .search-type-items{padding:0 13px 7px}
 :root[data-theme="dark"] .search-type-group{background:#142834}
+:root[data-theme="dark"] .resource-title.type-t1{color:#d8c276}
+:root[data-theme="dark"] .resource-title.type-t2{color:#8ac9bc}
+:root[data-theme="dark"] .resource-title.type-t3{color:#d99aa5}
+:root[data-theme="dark"] .resource-title.type-t4{color:#aebdd1}
+:root[data-theme="dark"] .resource-title.type-t5{color:#c7a38a}
+:root[data-theme="dark"] .search-type-name>.search-favorite-icon{color:#e3c76d;background:#4a4020}
+nav .type-t1>i{color:#8b741f}
+nav .type-t2>i{color:#386d68}
+nav .type-t3>i{color:#945663}
+nav .type-t4>i{color:#5d6f82}
+nav .type-t5>i{color:#795b47}
 .toggle{cursor:pointer}
 input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px}
 @media(max-width:1200px){:root{--nav:225px}header{gap:10px}.brand{padding-left:16px}.brand button{font-size:16px}.search{margin-left:8px}#pins a:nth-child(2){display:none}nav button{padding-inline:9px;font-size:13px}}
@@ -163,7 +184,7 @@ input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px}
 @media(max-width:680px){:root{--head:63px}header{padding:0 12px;gap:7px}.brand,nav{display:none}.drawer nav{display:flex}.search{margin:0;padding:0 8px;gap:5px;height:40px}#slash,#sys span,#sys svg:last-child{display:none}#sys{padding:0 12px}.contribute{font-size:0;padding:0;width:38px;height:38px}.contribute:before{content:'+';font-size:22px;line-height:1}#q{font-size:16px}#q::placeholder{font-size:13px}}
 @container(max-width:930px){.shortcuts{gap:10px}.tile{padding:12px;min-height:94px}.tile small{font-size:12px}.themes{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{gap:6px}.details{gap:10px}}
 @container(max-width:780px){.shortcuts{grid-template-columns:1fr 1fr}.tile{min-height:82px}.art{width:32%;max-width:85px}.tabs{gap:16px}.tile strong{font-size:15px}.row{padding-left:0}.filters select{flex:1 1 130px}.heading{gap:6px}h1{font-size:22px}h2{font-size:19px}}
-@container(max-width:610px){#view{padding:20px 15px 35px}.themes{grid-template-columns:1fr;gap:8px}.themes button{min-height:52px;padding:10px}.tabs{justify-content:space-between;gap:6px;margin-top:13px}.tabs button{font-size:13px;gap:5px}.tabs .more{font-size:0;padding:4px;gap:0;margin:0}.details{font-size:13.5px}.details small{font-size:11.5px}.row .action{min-width:0;font-size:12px;padding:6px 8px;gap:4px}.row .tools{gap:2px}.row{gap:4px}.symbol{width:30px;height:32px;border-radius:8px}.symbol svg{width:17px}.tile strong{font-size:13px}.tile{min-height:80px}.tile small{font-size:11px}.heading .sub,.heading .more{font-size:12px;gap:4px}.heading{margin-bottom:12px}.explore{margin-top:22px}.heading .more svg{display:none}.filters{gap:5px}.filters select{font-size:12px;max-width:100%}.row .ib{width:30px}.row .action svg{display:none}}
+@container(max-width:610px){#view{padding:20px 15px 35px}.themes{grid-template-columns:1fr;gap:8px}.themes button{min-height:52px;padding:10px}.tabs{justify-content:space-between;gap:6px;margin-top:13px}.tabs button{font-size:13px;gap:5px}.tabs .more{font-size:0;padding:4px;gap:0;margin:0}.details{font-size:13.5px}.details small{font-size:11.5px}.resource-title{font-size:13.5px}.row .action{min-width:0;font-size:12px;padding:6px 8px;gap:4px}.row .tools{gap:2px}.row{gap:4px}.symbol{width:30px;height:32px;border-radius:8px}.symbol svg{width:17px}.tile strong{font-size:13px}.tile{min-height:80px}.tile small{font-size:11px}.heading .sub,.heading .more{font-size:12px;gap:4px}.heading{margin-bottom:12px}.explore{margin-top:22px}.heading .more svg{display:none}.filters{gap:5px}.filters select{font-size:12px;max-width:100%}.row .ib{width:30px}}
 @container(max-width:425px){.tabs>button:not(.more) svg,.row:has([data-remove]) .symbol,.row:has([data-top]) .symbol{display:none}.tile{padding:8px}.tile strong{max-width:70%}.tabs>button:not(.more){font-size:12px}.heading .more{max-width:108px}.details{gap:6px}.row .action{min-height:36px}.tile small{max-width:69%}}
 @container(max-width:360px){.symbol,.heading .sub svg{display:none}.row .tools{max-width:100px}.art{width:29%}.tile strong{font-size:12px}.tabs>button:not(.more){font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -326,6 +347,7 @@ const icon=(k,n=18)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox
 const ib=(key,id,k,label,on=false)=>`<button class="ib ${on?'on':''}" data-${key}="${id}" aria-label="${esc(label)}" title="${esc(label)}">${icon(k)}</button>`
 const link=(url,txt,extra='')=>`<a href="${esc(url)}" rel="noopener noreferrer" target="_blank" ${extra}>${txt}</a>`
 const typeIcons=['heart-handshake','stethoscope','clipboard-list','book-open','network'], groupIcons=['stethoscope','heart-pulse','bone','brain','sun','baby','flower-2','person-standing','users-round','microscope','graduation-cap','route']
+const typeOrder=['t2','t3','t4','t5','t1'],orderedTypes=typeOrder.map(get)
 const key='suporte-mfc.local.1', valid=new Set(resources.map(r=>r.id)), systems=new Map(quick.map(r=>[r.id,r]))
 const childrenOf=id=>subjects.filter(s=>s.parent===id)
 const includesSubject=(r,id)=>rel(r).subjects.includes(id)||childrenOf(id).some(s=>rel(r).subjects.includes(s.id))
@@ -339,6 +361,9 @@ const releaseHistory=[
  ]},
  {version:'Versão 1.1 Beta',publishedAt:'21 de dezembro de 2026',showNotice:true,changes:[
   {category:'Melhorias',items:['Resultados da busca agora aparecem agrupados por tipo de recurso, com cada grupo recolhível. A ordem por relevância é mantida dentro dos grupos.']}
+ ]},
+ {version:'Versão 1.2 Beta',publishedAt:'21 de dezembro de 2026',showNotice:true,changes:[
+  {category:'Melhorias',items:['Os tipos de recurso foram reordenados e ganharam títulos com cores mais discretas. O ícone de formato acompanha a ação à direita.','Favoritos que correspondem à busca aparecem antes dos grupos e continuam listados no tipo de recurso correspondente.']}
  ]}
 ],releaseConfig=releaseHistory[releaseHistory.length-1],releaseStateKey='suporte-mfc.release-state.v1'
 function releaseMarkup(history=releaseHistory){
@@ -409,11 +434,11 @@ function bar(){
  $('#lens').innerHTML=icon('search',20);$('[data-clear]').innerHTML=icon('x',17)
 }
 function menu(){
- const item=(k,label,id,attr='go',i=-1)=>`<button class="${attr==='go'&&state.page===id?'selected':''}" title="${label}" aria-label="${label}" data-${attr}="${id}"><i class="c${i}">${icon(k,19)}</i><span>${label}</span></button>`
+ const item=(k,label,id,attr='go',i=-1)=>`<button class="${attr==='go'&&state.page===id?'selected':''}${attr==='go'&&types.some(t=>t.id===id)?' type-nav type-'+id:''}" title="${label}" aria-label="${label}" data-${attr}="${id}"><i class="c${i}">${icon(k,19)}</i><span>${label}</span></button>`
  nav.innerHTML=`<div class="navhead">Menu ${ib('dismiss','','x','Fechar menu')}</div><div class="navscroll">
  ${item('house','Início','home')}${item('star','Favoritos','fav')}${item('history','Histórico','recent')}
  <h4>Biblioteca</h4>${item('library-big','Todo o acervo','all')}${item('layers','Temas e assuntos','themes')}
- <h4>Tipos de recurso</h4>${types.map((t,i)=>item(typeIcons[i],t.name,t.id,'go',i)).join('')}
+ <h4>Tipos de recurso</h4>${orderedTypes.map(t=>{let i=types.indexOf(t);return item(typeIcons[i],t.name,t.id,'go',i)}).join('')}
  </div><div class="bottom">${item('settings','Preferências','settings','dialog')}${item('book-open','Sobre o projeto','about','dialog')}${item('circle-help','Ajuda e atalhos','help','dialog')}</div>`
 }
 function art(i){
@@ -425,22 +450,35 @@ function art(i){
  return `<svg class="art" viewBox="0 0 100 92" aria-hidden="true"><circle cx="57" cy="58" r="44" fill="currentColor" opacity=".09"/><g stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 34h8m-4-4v8M81 16h9m-4.5-4.5v9" opacity=".65"/><circle cx="84" cy="69" r="2" opacity=".4"/>${drawings[i]}</g></svg>`
 }
 const star=r=>ib('star',r.id,'star',prefs.fav.includes(r.id)?'Remover dos favoritos':'Favoritar',prefs.fav.includes(r.id))
+function formatIcon(r){
+ if(r.text)return 'copy'
+ if(r.tool!=null)return 'calculator'
+ const f=norm(r.format||'')
+ if(f.includes('pdf'))return 'file-text'
+ if(f.includes('planilha')||f.includes('excel'))return 'file-spreadsheet'
+ if(f.includes('video'))return 'video'
+ return 'external-link'
+}
 function action(r){
  if(r.url)return link(r.url,'Abrir '+icon('arrow-up-right',16),`class="action" data-use="${r.id}" title="Abrir em nova aba"`)
  if(r.text)return `<button class="action" data-copy="${r.id}">${icon('copy',15)} Copiar</button>`
  return `<button class="action" data-open="${r.id}">${icon('calculator',16)} Calcular</button>`
 }
+function subtypeMark(r){
+ const label=r.format||(r.text?'Texto copiável':r.tool!=null?'Ferramenta interativa':'Link')
+ return `<i class="subtype-mark" role="img" aria-label="Formato: ${esc(label)}" title="${esc(label)}">${icon(formatIcon(r),16)}</i>`
+}
 function suggest(r){return link(correctionUrl(r),'<span>Sugerir correção ou atualização</span>'+icon('arrow-up-right',15),'class="suggest-link" aria-label="Sugerir correção ou atualização de '+esc(r.title)+'"')}
 function title(r){return esc(r.title+(r.version&&r.version!==r.title?' · '+r.version:''))}
 function row(r){
- const id=r.id,t=typesOf(r),i=types.indexOf(get(t.includes(state.type)?state.type:t[0])),s=desc(r)[0].name
+ const id=r.id,t=typesOf(r),s=desc(r)[0].name,primaryType=t[0]||''
  const meta=[r.text?'Texto copiável':r.format,s===r.title?get(t[0]).name:s]
  if(state.page!=='home'&&!state.type&&!types.includes(get(state.page))&&!meta.includes(get(t[0]).name))meta.push(get(t[0]).name)
  if(r.url&&r.url.startsWith('http:'))meta.push('HTTP • sem proteção')
  const favPage=state.page==='fav'
  return `<div class="row ${active===id?'current':''}" data-id="${id}">
- <button class="details" data-open="${id}" title="Visualizar detalhes"><i class="symbol c${i}">${icon(r.text?'file-text':r.tool!=null?'calculator':typeIcons[i],20)}</i><span>${title(r)}<small>${meta.map(esc).join(' <b>·</b> ')}</small></span></button>
- <div class="tools">${favPage&&prefs.fav[0]!==id?ib('top',id,'arrow-up','Mover para o início'):''}${action(r)}${star(r)}${state.page==='recent'?ib('remove',id,'x','Esquecer recurso'):''}</div></div>`
+ <button class="details" data-open="${id}" title="Visualizar detalhes"><span class="resource-copy"><strong class="resource-title type-${primaryType}">${title(r)}</strong><small>${meta.map(esc).join(' <b>·</b> ')}</small></span></button>
+ <div class="tools">${favPage&&prefs.fav[0]!==id?ib('top',id,'arrow-up','Mover para o início'):''}${action(r)}${subtypeMark(r)}${star(r)}${state.page==='recent'?ib('remove',id,'x','Esquecer recurso'):''}</div></div>`
 }
 function themes(){
  return `<div class="themes">${groups.map((g,i)=>`<button data-go="${g.id}">${icon(groupIcons[i],21)}<span>${g.name}</span>${icon('chevron-right',15)}</button>`).join('')}</div>`
@@ -464,7 +502,7 @@ function results(){
  const {page,type,format,sub}=state,group=groups.find(g=>g.id===page),subject=subjects.find(s=>s.id===page)
  const head=pageNames[page]||get(page).name,back=ib('back','','arrow-left','Voltar')
  if(page==='themes')return `<div class="heading">${back}<h1>${head}</h1></div>${themes()}<h2 class="explore">Assuntos de A a Z</h2>${topics(subjects)}`
- let list,systemMatches=[]
+ let list,systemMatches=[],favoriteMatches=[]
  if(page==='search'){
  const normalized=norm(q.value), words=normalized.split(' ').filter(Boolean)
  list=idx.map(x=>{
@@ -486,15 +524,20 @@ function results(){
  const select=(k,label,items,val)=>`<select aria-label="${label}" data-filter="${k}"><option value="">${label}</option>${items.map(o=>`<option value="${esc(o.id)}" ${o.id===val?'selected':''}>${esc(o.name)}</option>`).join('')}</select>`
  let filters=[]
  if(!subject&&page!=='scale')filters.push(select('sub','Todos os assuntos',topicsList.sort(az),sub))
- if(!types.some(t=>t.id===page)&&page!=='scale')filters.push(select('type','Todos os tipos',types,type))
+ if(!types.some(t=>t.id===page)&&page!=='scale')filters.push(select('type','Todos os tipos',orderedTypes,type))
  if(!['text','scale'].includes(page))filters.push(select('format','Todos os formatos',[...new Set(list.map(r=>r.format))].sort().map(name=>({id:name,name})),format))
  list=list.filter(r=>(!type||typesOf(r).includes(type))&&(!format||format===r.format)&&(!sub||includesSubject(r,sub)))
  if(!['search','recent','fav'].includes(page))list.sort((a,b)=>a.title.localeCompare(b.title,'pt-BR'))
- const count=list.length+systemMatches.length, limit=state.limit||50,visible=list.slice(0,limit)
- const searchGroups=page==='search'?types.map((t,i)=>({id:t.id,name:t.name,icon:typeIcons[i],all:list.filter(r=>typesOf(r)[0]===t.id),shown:visible.filter(r=>typesOf(r)[0]===t.id)})).filter(g=>g.all.length):[]
+ if(page==='search')favoriteMatches=list.filter(r=>prefs.fav.includes(r.id))
+ const count=list.length+systemMatches.length, limit=state.limit||50,visible=page==='search'?list.filter((r,i)=>i<limit||prefs.fav.includes(r.id)):list.slice(0,limit)
+ const searchGroups=page==='search'?orderedTypes.map(t=>({id:t.id,name:t.name,icon:typeIcons[types.indexOf(t)],all:list.filter(r=>typesOf(r)[0]===t.id),shown:visible.filter(r=>typesOf(r)[0]===t.id)})).filter(g=>g.all.length):[]
  const untyped=list.filter(r=>!typesOf(r).length)
  if(untyped.length)searchGroups.push({id:'other',name:'Outros recursos',icon:'library-big',all:untyped,shown:visible.filter(r=>!typesOf(r).length)})
- const searchContent=page==='search'?searchGroups.map(g=>`<details class="search-type-group" open><summary aria-label="${esc(g.name)} · ${g.all.length} resultados"><span class="search-type-name"><i>${icon(g.icon,17)}</i><strong>${esc(g.name)}</strong></span><span class="search-type-count">${g.shown.length}${g.shown.length!==g.all.length?' de '+g.all.length:''} ${g.all.length===1?'resultado':'resultados'}</span>${icon('chevron-down',17).replace('<svg','<svg class="search-type-chevron"')}</summary><div class="search-type-items">${g.shown.map(row).join('')}</div></details>`).join('')+(systemMatches.length?`<details class="search-type-group" open><summary aria-label="Sistemas e atalhos · ${systemMatches.length} resultados"><span class="search-type-name"><i>${icon('grid-2x2',17)}</i><strong>Sistemas e atalhos</strong></span><span class="search-type-count">${systemMatches.length} ${systemMatches.length===1?'resultado':'resultados'}</span>${icon('chevron-down',17).replace('<svg','<svg class="search-type-chevron"')}</summary><div class="search-type-items">${systemMatches.map(r=>`<div class="sysresult"><i>${icon(r.category==='Ferramentas clínicas'?'users-round':r.category?.startsWith('Medicamentos')?'hospital':'external-link',19)}</i><div class="sysresult-copy"><strong>${esc(r.title)}</strong><small>${esc(r.description||r.category||'Atalho operacional')}</small></div>${link(r.url,'Abrir '+icon('arrow-up-right',16),'class="sysresult-link"')}</div>`).join('')}</div></details>`:''):list.slice(0,limit).map(row).join('')
+ const favoriteGroup=favoriteMatches.length?`<details class="search-type-group search-favorites-group" open><summary aria-label="Favoritos nesta busca · ${favoriteMatches.length} resultados"><span class="search-type-name"><i class="search-favorite-icon">${icon('star',17)}</i><strong>Favoritos nesta busca</strong></span><span class="search-type-count">${favoriteMatches.length} ${favoriteMatches.length===1?'resultado':'resultados'}</span>${icon('chevron-down',17).replace('<svg','<svg class="search-type-chevron"')}</summary><div class="search-type-items">${favoriteMatches.map(row).join('')}</div></details>`:''
+ const resourceGroups=searchGroups.map(g=>`<details class="search-type-group" open><summary aria-label="${esc(g.name)} · ${g.all.length} resultados"><span class="search-type-name"><i>${icon(g.icon,17)}</i><strong>${esc(g.name)}</strong></span><span class="search-type-count">${g.shown.length}${g.shown.length!==g.all.length?' de '+g.all.length:''} ${g.all.length===1?'resultado':'resultados'}</span>${icon('chevron-down',17).replace('<svg','<svg class="search-type-chevron"')}</summary><div class="search-type-items">${g.shown.map(row).join('')}</div></details>`).join('')
+ const systemsGroup=systemMatches.length?`<details class="search-type-group" open><summary aria-label="Sistemas e atalhos · ${systemMatches.length} resultados"><span class="search-type-name"><i>${icon('grid-2x2',17)}</i><strong>Sistemas e atalhos</strong></span><span class="search-type-count">${systemMatches.length} ${systemMatches.length===1?'resultado':'resultados'}</span>${icon('chevron-down',17).replace('<svg','<svg class="search-type-chevron"')}</summary><div class="search-type-items">${systemMatches.map(r=>`<div class="sysresult"><i>${icon(r.category==='Ferramentas clínicas'?'users-round':r.category?.startsWith('Medicamentos')?'hospital':'external-link',19)}</i><div class="sysresult-copy"><strong>${esc(r.title)}</strong><small>${esc(r.description||r.category||'Atalho operacional')}</small></div>${link(r.url,'Abrir '+icon('arrow-up-right',16),'class="sysresult-link"')}</div>`).join('')}</div></details>`:''
+ const searchContent=page==='search'?favoriteGroup+resourceGroups+systemsGroup:list.slice(0,limit).map(row).join('')
+ const searchRemaining=Math.max(0,list.length-visible.length)
  return `<div class="heading">${back}<h1>${esc(head)}</h1>${page==='recent'&&prefs.recent.length?'<button class="sub" data-wipe>Limpar histórico</button>':''}</div>
  ${page==='recent'&&!prefs.track?'<p>Histórico pausado nas preferências.</p>':''}
  ${filters.length?`<div class="filters">${filters.join('')}${sub||type||format?'<button data-reset class="sub">Limpar filtros</button>':''}</div>`:''}
@@ -502,7 +545,7 @@ function results(){
  ${subject&&childrenOf(subject.id).length?`<section class="subtopics"><h3>Subcategorias de ${esc(subject.name)}</h3>${topics(childrenOf(subject.id))}</section>`:''}
  <div class="count" aria-live="polite">${count} recurso${count===1?'':'s'}${page==='search'?' · Por relevância':''}</div>
  ${(page==='search'?searchContent:group&&!sub||page==='all'||page==='t1'&&!sub?catalogSections(list,limit,group?.id||(page==='t1'?'g7':null)):list.slice(0,limit).map(row).join(''))||(!systemMatches.length?empty(!prefs[page]?.length&&['recent','fav'].includes(page)?page:''):'')}
- ${page==='search'?list.length>limit?`<button class="action load" data-load>Mostrar mais (${list.length-limit} restantes) ${icon('chevron-down',16)}</button>`:'':count>limit?`<button class="action load" data-load>Mostrar mais (${count-limit} restantes) ${icon('chevron-down',16)}</button>`:''}`
+ ${page==='search'?searchRemaining?`<button class="action load" data-load>Mostrar mais (${searchRemaining} restantes) ${icon('chevron-down',16)}</button>`:'':count>limit?`<button class="action load" data-load>Mostrar mais (${count-limit} restantes) ${icon('chevron-down',16)}</button>`:''}`
 }
 const az=(a,b)=>a.name.localeCompare(b.name,'pt-BR')
 function topics(items){
@@ -690,7 +733,7 @@ document.addEventListener('click',e=>{
  if(id){
  let added=!prefs.fav.includes(id)
  prefs.fav=added?[id,...prefs.fav]:prefs.fav.filter(v=>v!==id);save()
- if(state.page==='fav'||state.page==='home'&&state.tab==='fav')render()
+ if(state.page==='fav'||state.page==='search'||state.page==='home'&&state.tab==='fav')render(main.scrollTop)
  syncStars(id);notify(added?'Adicionado aos favoritos':'Removido dos favoritos')
  }
  if('top'in d){prefs.fav=[d.top,...prefs.fav.filter(id=>id!==d.top)];save();render(0)}
