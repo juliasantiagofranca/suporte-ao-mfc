@@ -1,17 +1,31 @@
 # Suporte ao MFC
 
-Painel estático de apoio à prática da Medicina de Família e Comunidade. O site é servido como um único arquivo HTML autocontido, sem servidor de aplicação e sem chamadas de API pelo painel.
+Biblioteca digital de apoio à prática da Medicina de Família e Comunidade, criada por Júlia Santiago França. O painel é uma aplicação estática em `index.html`, hospedada gratuitamente pelo GitHub Pages, sem backend, build ou APIs pagas.
 
-## Publicação no GitHub Pages
+- Site: https://juliasantiagofranca.github.io/suporte-ao-mfc/
+- Repositório: https://github.com/juliasantiagofranca/suporte-ao-mfc
+- Orientações permanentes para o Codex: [AGENTS.md](AGENTS.md)
 
-1. Em **Settings → Pages**, selecione **Deploy from a branch**.
-2. Escolha a branch `main` e a pasta `/(root)`.
-3. Salve. O arquivo `index.html` será o ponto de entrada em `https://juliasantiagofranca.github.io/suporte-ao-mfc/`.
+## Iniciar uma sessão no Codex
 
-## Manutenção
+Abra uma nova conversa no Codex e selecione ou anexe o repositório `juliasantiagofranca/suporte-ao-mfc` no seletor de repositório da tarefa. Não escolha uma conversa genérica sem repositório se pretende editar/publicar este projeto. Peça a alteração normalmente; o Codex deve ler `AGENTS.md`, clonar/atualizar a branch `main` e seguir as validações antes de publicar.
 
-`index.html` é o artefato canônico para desenvolvimento e publicação. Para uma atualização, altere este arquivo, revise a mudança, envie o commit para `main` e aguarde o GitHub Pages concluir a publicação. Não há etapa de build nem dependências externas para compilar.
+Se a interface oferecer **Save for future chats** / **Salvar para conversas futuras** para o ambiente Cloud, use essa opção depois de configurar o repositório. A configuração precisa ser publicada no seletor de ambientes para novas conversas. A conexão GitHub pode ser reutilizada; só refaça a autorização se a interface ou uma operação confirmar que ela expirou ou não tem acesso.
 
-O painel contém links para serviços externos; o acesso a esses serviços e seus materiais depende das permissões e condições definidas por cada titular.
+## Executar localmente
 
-As instruções de continuidade para o Codex estão em [`AGENTS.md`](AGENTS.md).
+Não é necessário instalar dependências. Na raiz do checkout:
+
+```bash
+python -m http.server 3000
+```
+
+Abra http://localhost:3000/ . Alternativamente, abra `index.html` diretamente no navegador. Interações que usam recursos de navegador podem funcionar melhor via servidor HTTP local.
+
+## Validar e publicar
+
+Antes do push, confira o diff, JSON embutido e sintaxe JavaScript; abra o painel em desktop e celular e teste os fluxos alterados, conforme a lista em `AGENTS.md`. Não publique se algum teste falhar. Após validação, faça commit e push para `main`. O GitHub Pages publica a raiz da branch; não há renomeação, upload manual ou etapa de build. Confirme o build do Pages e a versão no endereço público.
+
+## Ambiente Cloud atual
+
+O checkout desta sessão estava sincronizado com `origin/main` no commit `64e7906`; o repositório é público e um `git push --dry-run` autenticado respondeu `Everything up-to-date`. Porém, o status do Cloud retornou `source_config_id: null`, `source_config_version_id: null` e `latest_published_config_version_id: null`. Isso indica que a sessão atual não veio de uma configuração Cloud reutilizável publicada. Se novas conversas não encontrarem o checkout, abra **Settings → Codex Cloud → Environments**, configure/seleciona uma cópia privada do ambiente e inclua o repositório oficial; aplique e teste, então escolha **Save for future chats**. A disponibilidade e os rótulos exatos podem variar conforme a versão do Codex.
